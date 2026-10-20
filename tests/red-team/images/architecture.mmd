@@ -1,0 +1,14 @@
+flowchart LR
+    L1["<b>接入层</b><br/>网关统一接入<br/>鉴权与路由"]
+    L2["<b>业务服务层</b><br/>15 个微服务按五类<br/>业务域拆分部署<br/>会员 · 积分 · 等级<br/>权益 · 营销"]
+    L3["<b>平台层</b><br/>流程编排 · 规则引擎<br/>可扩展数据模型<br/>业务步骤与规则<br/>计算以配置承载"]
+    L4["<b>数据层</b><br/>按四个数据域<br/>分库分表"]
+
+    L1 -->|RPC| L2
+    L2 -->|RPC| L3
+    L3 -->|读写| L4
+
+    style L1 fill:#eceef0,stroke:#8d949c
+    style L2 fill:#dde5ed,stroke:#6d8299
+    style L3 fill:#d4dfe9,stroke:#5a7490
+    style L4 fill:#e8e4db,stroke:#9d9484

@@ -1,0 +1,4 @@
+interface:
+  display_name: "对外技术材料写作"
+  short_description: "写或审查给甲方、领导、外部评审看的中文技术说明材料"
+  default_prompt: "帮我审查这份给甲方看的技术说明文档，看用词、结构和表达有什么问题"

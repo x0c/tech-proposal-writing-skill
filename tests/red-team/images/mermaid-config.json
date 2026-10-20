@@ -1,0 +1,20 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "-apple-system, PingFang SC, Microsoft YaHei, sans-serif",
+    "fontSize": "15px",
+    "primaryColor": "#eceef0",
+    "primaryBorderColor": "#8d949c",
+    "primaryTextColor": "#2f3338",
+    "lineColor": "#6f777e",
+    "actorBkg": "#e6eaee",
+    "actorBorder": "#7d858e",
+    "actorTextColor": "#2f3338",
+    "signalColor": "#5a6169",
+    "signalTextColor": "#2f3338",
+    "noteBkgColor": "#f0f1f2",
+    "noteBorderColor": "#a8afb6",
+    "noteTextColor": "#2f3338"
+  },
+  "flowchart": { "wrappingWidth": 420 }
+}
