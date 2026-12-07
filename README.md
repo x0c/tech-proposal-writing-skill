@@ -6,20 +6,21 @@
 
 ## 来源
 
-本 Skill 沉淀自一次真实交付：初稿被连续否决、跨多个会话重写七八轮才定稿，期间收集到的真实否决原话与判据全部落盘成规则，之后再经过「埋坑文档红队实测」迭代验证。
+本 Skill 沉淀自两份实证：一次真实交付（初稿被连续否决、跨多个会话重写七八轮才定稿），以及一次压测计划文档的措辞整改（写作方自称整改完成后，仍被读者连续指出 8 轮漏网词）。真实否决原话与判据全部落盘成规则，之后再经过「埋坑文档红队实测」迭代验证。
 
 ## 能力概览
 
-**八步工作流**（每步有明确完成标志）：
+**九步工作流**（每步有明确完成标志）：
 
 0. 定性 —— 有没有人打分决定缺口怎么处理（自曝 vs 不提但不说假话）
 1. 事实基线 —— 并行实测采集，每个数字可复现，底稿与对外产物物理隔离
 2. 口径裁定 —— 同一指标不同口径逐项裁定唯一对外数字
 3. 章节排序 —— 「是什么 → 怎么分 → 怎么跑 → 凭什么 → 变化点 → 怎么守住」递进链
 4. 正文写法 —— 每节一个论点、主线贯穿、事实对比、可防御口径
-5. 配图 —— Mermaid 预渲染 PNG 工具链与七个实测踩坑
+5. 配图 —— Mermaid 预渲染 PNG 工具链与 8 个实测踩坑
 6. 压缩 —— 砍说第二遍的话，不砍事实
-7. 交付前检查 —— 质量是判断题，机器只兜泄露/重复/断链三个事实核查的底
+7. 多视角独立审查 —— 一人一视角、独立上下文，主责合并落改并回喂，驳回项记录理由且不再带入下一轮
+8. 交付前检查 —— 质量是判断题，机器只兜泄露、负面词、整段重复、表情符号与图片断链等纯事实核查的底
 
 **反面模式判据库**（`references/antipatterns.md`）：自描述四形态、裸表开场、抽象指代、没有好处的数字、承诺式表述、修辞过度、AI 腔句式、中文弯引号规范——每条判据配真实反例原句。
 
@@ -46,15 +47,17 @@ cp -r tech-proposal-writing-skill/* ~/.claude/skills/tech-proposal-writing/
 ## 目录结构
 
 ```
-SKILL.md            # 主文件：八步工作流 + 审查路径
+SKILL.md            # 主文件：九步工作流 + 多视角独立审查路径
 references/         # 判据详解：事实基线 / 结构 / 反面模式 / 图表 / 术语
 agents/openai.yaml  # Codex 界面元数据
-tests/red-team/     # 红队回归物料：埋坑文档 + 评分卷 + 基线成稿
+tests/red-team/     # 红队回归物料：28 坑 + 评分卷 + 两轮公开历史样本
 ```
 
 ## 回归测试
 
-`tests/red-team/` 内含 23 个坑的埋坑文档与评分卷：改完判据后让全新 Agent 只凭 Skill 改稿，按评分卷验收（首轮实测 21/23 命中，暴露问题全部回填判据）。用法见该目录 README。
+`tests/red-team/` 内含 28 个坑的埋坑文档与评分卷：改完判据后让全新 Agent 只凭 Skill 改稿，按评分卷验收。首轮实测 21/23 命中，暴露问题全部回填判据；第二轮实测 **27/28 命中、姿势分 A–G 全过**，唯一漏项是新写的「以上组件按四层组织」缺少先行词。
+
+`round2/` 公开第二轮 7 个历史文件：成稿、3 份 Mermaid 源码与 3 张 PNG。成稿按历史原样保留上述已知漏项，是 27/28 的实测样本，不是零缺陷答案；内部底稿只留本地权威源，不随公开仓发布。用法见该目录 README。
 
 ## License
 
@@ -68,9 +71,9 @@ An AI Agent skill for writing and reviewing **external-facing technical document
 
 Key ideas:
 
-- **Eight-step workflow**: task classification (is someone scoring this?), fact baseline with reproducible numbers, single-source-of-truth terminology adjudication, chapter ordering, evidence-first writing, pre-rendered Mermaid diagrams, compression, and pre-delivery checks.
+- **Nine-step workflow**: task classification (is someone scoring this?), fact baseline with reproducible numbers, single-source-of-truth terminology adjudication, chapter ordering, evidence-first writing, pre-rendered Mermaid diagrams, compression, independent multi-perspective review with adjudicated feedback rounds, and pre-delivery checks.
 - **Anti-pattern catalog**: real vetoed sentences distilled into judgment criteria — self-describing prose, naked tables, abstract references, meaningless internal metrics, unverifiable promises, rhetorical parallelism, AI-flavored phrasing.
 - **Terminology discipline**: a word is profession-grade only if industry peers use it — searchable evidence over intuition.
-- **Red-team regression kit** in `tests/red-team/`: a trap-laden sample document plus a grading checklist to validate future changes to the skill itself.
+- **Red-team regression kit** in `tests/red-team/`: 28 traps plus a grading checklist. The first run hit 21/23; the second hit 27/28 with all A–G execution-posture checks passing. The second-round document and diagrams are preserved as historical samples, including the single known abstract-reference omission.
 
 Primarily written for Chinese-language business documents; the criteria generalize.

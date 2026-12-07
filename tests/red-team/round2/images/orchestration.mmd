@@ -1,0 +1,21 @@
+flowchart LR
+    subgraph CFG["配置态"]
+        C1["运营在流程平台<br/>编辑编排与规则"]
+        C2["编排配置<br/>＋<br/>规则配置"]
+        C1 -->|保存| C2
+    end
+    subgraph RUN["运行态"]
+        R1["请求进入业务服务"]
+        R2["流程编排按配置<br/>驱动原子动作"]
+        R3["规则引擎按配置<br/>计算条件与取值"]
+        R1 --> R2 --> R3
+    end
+    C2 -->|改配置即生效| R2
+
+    style CFG fill:#fafbfc,stroke:#b9c0c7
+    style RUN fill:#fafbfc,stroke:#b9c0c7
+    style C1 fill:#e8e4db,stroke:#9d9484
+    style C2 fill:#d4dfe9,stroke:#5a7490
+    style R1 fill:#eceef0,stroke:#8d949c
+    style R2 fill:#dde5ed,stroke:#6d8299
+    style R3 fill:#dde5ed,stroke:#6d8299

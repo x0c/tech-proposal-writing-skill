@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant Caller as 业务调用方
+    participant Gateway as 接入网关
+    participant Points as 积分服务（业务服务层）
+    participant Flow as 流程编排（平台层）
+    participant Auth as 权限服务（平台层）
+    participant Rule as 规则引擎（平台层）
+    participant Store as 数据层
+
+    Caller->>Gateway: 提交积分兑换请求
+    Gateway->>Gateway: 身份鉴权
+    Gateway->>Points: 转发请求
+    Points->>Flow: 读取本流程的编排配置
+    Flow-->>Points: 返回步骤顺序与分支条件
+    Points->>Auth: 功能/数据权限判定
+    Auth-->>Points: 判定通过
+    Points->>Rule: 计算兑换规则
+    Rule-->>Points: 返回计算结果
+    Points->>Store: 扣减积分并落库
+    Points-->>Gateway: 返回兑换结果
+    Gateway-->>Caller: 返回兑换结果
+
+    Note right of Flow: 步骤顺序与分支条件在配置里<br/>改编排配置即改流程，代码保持原样

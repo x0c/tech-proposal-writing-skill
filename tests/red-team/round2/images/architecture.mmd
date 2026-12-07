@@ -1,0 +1,16 @@
+flowchart LR
+    access["<b>接入层</b><br/>网关统一接入<br/>鉴权与路由"]
+    biz["<b>业务服务层</b><br/>15 个微服务按五类<br/>业务域拆分部署<br/>会员 · 积分 · 等级<br/>权益 · 营销"]
+    platform["<b>平台层</b><br/>流程编排 · 规则引擎<br/>权限服务<br/>业务步骤与规则<br/>计算以配置承载"]
+    data["<b>数据层</b><br/>按数据域<br/>分库分表"]
+
+    access -->|RPC| biz
+    biz -->|RPC| platform
+    platform -->|读写| data
+    biz -->|读写| data
+    platform -.->|编排配置| biz
+
+    style access fill:#eceef0,stroke:#8d949c
+    style biz fill:#dde5ed,stroke:#6d8299
+    style platform fill:#d4dfe9,stroke:#5a7490
+    style data fill:#e8e4db,stroke:#9d9484
