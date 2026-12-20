@@ -61,7 +61,7 @@ tests/red-team/     # 红队回归物料：28 坑 + 评分卷 + 两轮公开历�
 
 ## License
 
-MIT
+MITNC-1.0
 
 ---
 
