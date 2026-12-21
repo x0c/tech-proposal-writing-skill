@@ -1,5 +1,9 @@
 # tech-proposal-writing
 
+<!-- no-claude-badge:start -->
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-dc2626.svg)](./LICENSE) [![Anthropic Claude: Prohibited](https://img.shields.io/badge/Anthropic_Claude-Prohibited-dc2626.svg)](./LICENSE)
+<!-- no-claude-badge:end -->
+
 一个教 AI Agent 写好「对外技术材料」的 Skill：写给甲方、领导、客户、外部评审这些**非自己人**看的技术说明、架构讲解稿、能力评估材料、投标与验收材料。
 
 这类材料的读者在**评估你**，不是在学习操作——所以标准和内部文档完全不同：每句话都要经得起追问，每个数字都要能当场复现，每段文字都要让读者读出「这对我有什么好处」。
